@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CV Pro Master – Nâng Tầm Sự Nghiệp Cùng AI</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Libraries via CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js"></script>
+    <script src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <script>
+        // Config PDF.js Worker
+        pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js';
+    </script>
+
+    <style>
+        :root {
+            /* Light Theme */
+            --bg-body: #f4f7f6;
+            --bg-card: rgba(255, 255, 255, 0.95);
+            --text-main: #1e293b;
+            --text-sub: #64748b;
+            --primary: #007CF0;
+            --secondary: #00DFD8;
+            --gradient: linear-gradient(135deg, #007CF0 0%, #00DFD8 100%);
+            --accent: #FFD700;
+            --border: #e2e8f0;
+            --input-bg: #f8fafc;
+            --shadow-soft: 0 10px 30px -10px rgba(0, 124, 240, 0.15);
+            --shadow-hover: 0 20px 40px -10px rgba(0, 124, 240, 0.25);
+            --success: #10b981;
+            --danger: #ef4444;
+        }
+
+        .dark-mode {
+            /* Dark Theme */
+            --bg-body: #0f172a;
+            --bg-card: rgba(30, 41, 59, 0.95);
+            --text-main: #f8fafc;
+            --text-sub: #94a3b8;
+            --primary: #3b82f6;
+            --secondary: #22d3ee;
+            --gradient: linear-gradient(135deg, #3b82f6 0%, #22d3ee 100%);
+            --accent: #fbbf24;
+            --border: #334155;
+            --input-bg: #1e293b;
+            --shadow-soft: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            min-height: 100vh;
+            overflow-x: hidden;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        h1, h2, h3, h4, .btn, label, .nav-btn, .brand { font-family: 'Poppins', sans-serif; }
+
+        /* --- Animations --- */
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes slideInRight { from { opacity: 0; transform: translateX(20px); } to { opacity: 1; transform: translateX(0); } }
+        @keyframes float { 0% { transform: translateY(0px); } 50% { transform: translateY(-10px); } 100% { transform: translateY(0px); } }
+        @keyframes pulse-glow { 0% { box-shadow: 0 0 0 0 rgba(0, 124, 240, 0.4); } 70% { box-shadow: 0 0 0 15px rgba(0, 124, 240, 0); } 100% { box-shadow: 0 0 0 0 rgba(0, 124, 240, 0); } }
+
+        .container { max-width: 1200px; margin: 0 auto; padding: 20px; }
+
+        /* --- Header --- */
+        header {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 20px 0; margin-bottom: 20px;
+        }
+        .brand { font-size: 1.8rem; font-weight: 800; background: var(--gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; letter-spacing: -0.5px; }
+        .header-actions { display: flex; gap: 20px; align-items: center; }
+        
+        .theme-toggle { cursor: pointer; font-size: 1.4rem; color: var(--text-main); transition: transform 0.3s; }
+        .theme-toggle:hover { transform: rotate(15deg) scale(1.1); }
+
+        /* Progress Circle */
+        .progress-ring circle { transition: stroke-dashoffset 0.5s ease-in-out; transform: rotate(-90deg); transform-origin: 50% 50%; }
+        
+        /* --- Hero Section --- */
+        #hero {
+            display: flex; align-items: center; justify-content: space-between;
+            min-height: 80vh; gap: 40px; animation: fadeIn 0.8s ease-out;
+        }
+        .hero-content { flex: 1; }
+        .hero-visual { flex: 1; display: flex; justify-content: center; animation: float 6s ease-in-out infinite; }
+        
+        .hero-title { font-size: 3.5rem; line-height: 1.2; margin-bottom: 20px; font-weight: 800; }
+        .hero-subtitle { font-size: 1.2rem; color: var(--text-sub); margin-bottom: 40px; font-weight: 300; }
+        
+        .btn-cta {
+            padding: 18px 45px; background: var(--gradient); color: white; border: none;
+            border-radius: 50px; font-size: 1.1rem; font-weight: 600; cursor: pointer;
+            box-shadow: var(--shadow-hover); transition: transform 0.3s;
+            animation: pulse-glow 2s infinite; display: inline-flex; align-items: center; gap: 10px;
+        }
+        .btn-cta:hover { transform: translateY(-3px); }
+
+        /* --- Main App --- */
+        #app-container { display: none; padding-bottom: 60px; }
+        
+        .card {
+            background: var(--bg-card); backdrop-filter: blur(10px);
+            border: 1px solid var(--border); border-radius: 24px;
+            padding: 40px; box-shadow: var(--shadow-soft);
+            animation: fadeIn 0.6s ease-out; position: relative; overflow: hidden;
+        }
+
+        /* Tabs */
+        .tabs { display: flex; gap: 10px; margin-bottom: 30px; overflow-x: auto; padding-bottom: 5px; }
+        .tab-btn {
+            padding: 15px 25px; background: transparent; border: none; border-radius: 12px;
+            color: var(--text-sub); font-weight: 600; cursor: pointer; white-space: nowrap;
+            transition: all 0.3s; flex: 1; min-width: 140px; display: flex; align-items: center; gap: 8px; justify-content: center;
+        }
+        .tab-btn:hover { background: rgba(0, 124, 240, 0.05); color: var(--primary); }
+        .tab-btn.active { background: var(--primary); color: white; box-shadow: 0 4px 15px rgba(0, 124, 240, 0.3); }
+
+        /* Forms */
+        .tab-content { display: none; animation: slideInRight 0.4s ease-out; }
+        .tab-content.active { display: block; }
+        
+        .form-group { margin-bottom: 20px; position: relative; }
+        label { display: block; margin-bottom: 8px; font-weight: 500; font-size: 0.95rem; color: var(--text-sub); }
+        
+        input, textarea {
+            width: 100%; padding: 14px 16px; border-radius: 12px;
+            border: 2px solid var(--border); background: var(--input-bg);
+            color: var(--text-main); font-size: 1rem; font-family: 'Roboto', sans-serif;
+            transition: all 0.3s;
+        }
+        input:focus, textarea:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 4px rgba(0, 124, 240, 0.1); }
+
+        /* Custom Dropdown */
+        .dropdown { position: relative; }
+        .dropdown-trigger {
+            padding: 14px 16px; border: 2px solid var(--border); border-radius: 12px;
+            background: var(--input-bg); cursor: pointer; display: flex; justify-content: space-between; align-items: center;
+        }
+        .dropdown-menu {
+            position: absolute; top: 110%; left: 0; right: 0;
+            background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px;
+            box-shadow: var(--shadow-hover); max-height: 300px; overflow-y: auto;
+            z-index: 100; opacity: 0; visibility: hidden; transform: translateY(-10px);
+            transition: all 0.3s;
+        }
+        .dropdown.open .dropdown-menu { opacity: 1; visibility: visible; transform: translateY(0); }
+        .dropdown-item { padding: 12px 16px; cursor: pointer; transition: background 0.2s; border-bottom: 1px solid var(--border); }
+        .dropdown-item:hover { background: rgba(0, 124, 240, 0.08); color: var(--primary); }
+        .dropdown-search { position: sticky; top: 0; background: var(--bg-card); padding: 10px; border-bottom: 1px solid var(--border); z-index: 101; }
+
+        /* Buttons */
+        .btn { padding: 12px 24px; border-radius: 10px; font-weight: 600; border: none; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; transition: all 0.3s; font-size: 0.95rem; }
+        .btn-primary { background: var(--primary); color: white; }
+        .btn-primary:hover { background: #0063c1; transform: translateY(-2px); }
+        .btn-outline { background: transparent; border: 2px solid var(--primary); color: var(--primary); }
+        .btn-outline:hover { background: var(--primary); color: white; }
+        .btn-upload { background: var(--text-sub); color: white; }
+        .btn-upload:hover { background: var(--text-main); }
+
+        /* Lottie Integration Styles */
+        .lottie-icon { width: 100%; height: 100%; }
+        .step-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px; }
+        .step-lottie { width: 120px; height: 120px; }
+        
+        /* Interview Cards */
+        .interview-card {
+            background: var(--input-bg); padding: 25px; border-radius: 16px; margin-bottom: 20px;
+            border: 1px solid var(--border); transition: transform 0.3s;
+        }
+        .interview-card:hover { transform: translateY(-5px); border-color: var(--primary); }
+        .star-hint { background: rgba(16, 185, 129, 0.1); color: var(--success); padding: 15px; border-radius: 8px; margin-top: 15px; display: none; font-size: 0.9rem; }
+
+        /* Toast */
+        .toast {
+            position: fixed; bottom: 30px; right: 30px; background: var(--bg-card);
+            padding: 15px 25px; border-radius: 12px; box-shadow: var(--shadow-hover);
+            border-left: 4px solid var(--accent); display: flex; align-items: center; gap: 15px;
+            transform: translateX(120%); transition: transform 0.5s cubic-bezier(0.68, -0.55, 0.27, 1.55); z-index: 999;
+        }
+        .toast.show { transform: translateX(0); }
+
+        /* Footer */
+        footer { margin-top: 60px; border-top: 1px solid var(--border); padding-top: 40px; display: grid; grid-template-columns: 1.5fr 1fr; gap: 40px; }
+        .social-links i { font-size: 1.5rem; margin-right: 20px; cursor: pointer; transition: color 0.3s; color: var(--text-sub); }
+        .social-links i:hover { color: var(--primary); }
+
+        /* Loading */
+        #loading-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); display: none; justify-content: center; align-items: center; z-index: 2000; flex-direction: column; color: white; }
+        
+        /* Expert Review Styles */
+        .expert-review-container { display: flex; flex-direction: column; gap: 20px; }
+        .review-card { padding: 20px; border-radius: 12px; border: 1px solid var(--border); background: var(--input-bg); position: relative; overflow: hidden; }
+        .review-header { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.1rem; margin-bottom: 15px; }
+        .review-list { list-style: none; padding-left: 0; }
+        .review-list li { margin-bottom: 10px; position: relative; padding-left: 25px; color: var(--text-sub); }
+        .review-list li::before { content: '•'; position: absolute; left: 5px; font-weight: bold; color: var(--primary); }
+        .review-highlight { color: var(--primary); font-weight: 600; }
+        
+        .expert-score { font-size: 3.5rem; font-weight: 800; color: var(--primary); text-align: center; margin: 10px 0; }
+        .expert-verdict { text-align: center; font-weight: 600; color: var(--text-sub); margin-bottom: 20px; }
+
+        /* Mobile */
+        @media (max-width: 768px) {
+            #hero { flex-direction: column-reverse; text-align: center; justify-content: center; }
+            .hero-title { font-size: 2.5rem; }
+            .tabs { padding-bottom: 10px; }
+            footer { grid-template-columns: 1fr; }
+            .step-header { flex-direction: column-reverse; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Loading Spinner -->
+    <div id="loading-overlay">
+        <lottie-player src="https://assets2.lottiefiles.com/packages/lf20_p8bfn5to.json" background="transparent" speed="1" style="width: 200px; height: 200px;" loop autoplay></lottie-player>
+        <p style="margin-top: -40px; font-weight: 500;">Đang xử lý dữ liệu...</p>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="hr-toast" class="toast">
+        <i class="fas fa-lightbulb" style="color: var(--accent); font-size: 1.2rem;"></i>
+        <div>
+            <strong style="display:block; margin-bottom:2px;">Mẹo HR:</strong>
+            <span id="toast-msg">Nội dung mẹo...</span>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <div class="brand"><i class="fas fa-rocket"></i> CV Pro Master</div>
+            <div class="header-actions">
+                <i class="fas fa-moon theme-toggle" onclick="toggleTheme()" id="theme-icon"></i>
+                <div style="position: relative; width: 50px; height: 50px;">
+                    <svg class="progress-ring" width="50" height="50">
+                        <circle stroke="var(--border)" stroke-width="4" fill="transparent" r="20" cx="25" cy="25" style="opacity: 0.3;"></circle>
+                        <circle id="progress-circle" stroke="var(--secondary)" stroke-width="4" fill="transparent" r="20" cx="25" cy="25" stroke-dasharray="126" stroke-dashoffset="126"></circle>
+                    </svg>
+                    <span id="progress-text" style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font-size: 0.7rem; font-weight: bold;">0%</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Hero Section -->
+        <div id="hero">
+            <div class="hero-content">
+                <h1 class="hero-title">Kiến Tạo Sự Nghiệp <br><span style="color: var(--primary)">Đỉnh Cao Cùng AI</span></h1>
+                <p class="hero-subtitle">Tự động hóa xây dựng CV, phân tích JD chuẩn xác và luyện phỏng vấn chuyên sâu cho hơn 30 ngành nghề.</p>
+                <button class="btn-cta" onclick="startApp()">
+                    Bắt Đầu Ngay <i class="fas fa-arrow-right"></i>
+                </button>
+                <div style="margin-top: 30px; display: flex; align-items: center; gap: 10px; color: var(--text-sub); font-size: 0.9rem;">
+                    <i class="fas fa-users" style="color: var(--success)"></i> <span>Hơn <b>15,000+</b> hồ sơ đã được tối ưu hóa.</span>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <lottie-player src="https://assets5.lottiefiles.com/packages/lf20_accg3lm5.json" background="transparent" speed="1" style="width: 400px; height: 400px;" loop autoplay></lottie-player>
+            </div>
+        </div>
+
+        <!-- App Container -->
+        <div id="app-container">
+            <div class="card">
+                <!-- Navigation -->
+                <div class="tabs">
+                    <button class="tab-btn active" onclick="switchTab(1)"><i class="fas fa-file-alt"></i> 1. Xây Dựng CV</button>
+                    <button class="tab-btn" onclick="switchTab(2)"><i class="fas fa-search-dollar"></i> 2. Phân Tích JD</button>
+                    <button class="tab-btn" onclick="switchTab(3)"><i class="fas fa-chart-bar"></i> 3. So Sánh</button>
+                    <button class="tab-btn" onclick="switchTab(4)"><i class="fas fa-comments"></i> 4. Luyện Phỏng Vấn</button>
+                    <button class="tab-btn" onclick="switchTab(5)"><i class="fas fa-award"></i> 5. Báo Cáo</button>
+                </div>
+
+                <!-- Step 1: CV Builder -->
+                <div id="tab-1" class="tab-content active">
+                    <div class="step-header">
+                        <div>
+                            <h2 style="color: var(--primary); margin-bottom: 10px;">Thông Tin Ứng Viên</h2>
+                            <p style="color: var(--text-sub);">Tải lên CV (PDF) để AI tự động điền thông tin hoặc nhập thủ công.</p>
+                        </div>
+                        <div class="step-lottie">
+                            <lottie-player src="https://assets9.lottiefiles.com/packages/lf20_7wwm6az7.json" background="transparent" speed="1" loop autoplay></lottie-player>
+                        </div>
+                    </div>
+
+                    <div style="margin-bottom: 25px; background: var(--input-bg); padding: 20px; border-radius: 12px; border: 1px dashed var(--primary);">
+                        <input type="file" id="cv-upload" accept=".pdf" style="display: none;" onchange="handleCVUpload(this)">
+                        <button class="btn btn-primary" onclick="document.getElementById('cv-upload').click()">
+                            <i class="fas fa-cloud-upload-alt"></i> Upload CV PDF (Auto-Fill)
+                        </button>
+                        <span style="margin-left: 10px; font-size: 0.9rem; color: var(--text-sub);">Hỗ trợ file PDF dạng văn bản. Nếu là ảnh scan, vui lòng nhập tay.</span>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Họ và Tên</label>
+                        <input type="text" id="cv-name" placeholder="Ví dụ: Nguyễn Văn A">
+                    </div>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                        <div class="form-group">
+                            <label>Email</label>
+                            <input type="email" id="cv-email" placeholder="email@example.com">
+                        </div>
+                        <div class="form-group">
+                            <label>Số Điện Thoại</label>
+                            <input type="text" id="cv-phone" placeholder="0901234567">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Kỹ Năng Chính (Ngăn cách bằng dấu phẩy)</label>
+                        <textarea id="cv-skills" rows="3" placeholder="JavaScript, Python, Marketing, Photoshop..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Kinh Nghiệm & Học Vấn (Nội dung trích xuất)</label>
+                        <textarea id="cv-exp" rows="6" placeholder="Mô tả chi tiết kinh nghiệm làm việc..."></textarea>
+                    </div>
+                    <div style="text-align: right;">
+                        <button class="btn btn-outline" onclick="generateCVPreview()"><i class="fas fa-eye"></i> Xem Trước & Tải PDF</button>
+                    </div>
+                </div>
+
+                <!-- Step 2: JD Analysis -->
+                <div id="tab-2" class="tab-content">
+                    <div class="step-header">
+                        <div>
+                            <h2 style="color: var(--primary); margin-bottom: 10px;">Phân Tích Yêu Cầu (JD)</h2>
+                            <p style="color: var(--text-sub);">AI sẽ tìm ra các từ khóa quan trọng mà nhà tuyển dụng đang tìm kiếm.</p>
+                        </div>
+                        <div class="step-lottie">
+                            <lottie-player src="https://assets3.lottiefiles.com/packages/lf20_49rdyysj.json" background="transparent" speed="1" loop autoplay></lottie-player>
+                        </div>
+                    </div>
+
+                    <div style="margin-bottom: 20px;">
+                        <input type="file" id="jd-upload" accept=".pdf" style="display: none;" onchange="handleJDUpload(this)">
+                        <button class="btn btn-upload" onclick="document.getElementById('jd-upload').click()">
+                            <i class="fas fa-file-import"></i> Upload JD PDF
+                        </button>
+                    </div>
+
+                    <textarea id="jd-text" rows="10" placeholder="Dán nội dung tuyển dụng vào đây hoặc upload file..."></textarea>
+                    
+                    <button class="btn btn-primary" style="margin-top: 20px;" onclick="analyzeJD()">
+                        <i class="fas fa-magic"></i> Phân Tích Từ Khóa
+                    </button>
+
+                    <div id="jd-keywords-area" style="margin-top: 25px; display: none;">
+                        <h4 style="margin-bottom: 10px;"><i class="fas fa-tags" style="color: var(--secondary)"></i> Từ khóa phát hiện:</h4>
+                        <div id="jd-tags" style="display: flex; flex-wrap: wrap; gap: 10px;"></div>
+                    </div>
+                </div>
+
+                <!-- Step 3: Compare (Professional HR Analysis) -->
+                <div id="tab-3" class="tab-content">
+                    <div class="step-header">
+                        <div>
+                            <h2 style="color: var(--primary);">Đánh Giá Từ Chuyên Gia HR</h2>
+                            <p style="color: var(--text-sub);">Phân tích chi tiết độ phù hợp hồ sơ với vị trí ứng tuyển.</p>
+                        </div>
+                        <div class="step-lottie">
+                            <lottie-player src="https://assets10.lottiefiles.com/packages/lf20_tijmpky4.json" background="transparent" speed="1" style="width: 150px; height: 150px;" loop autoplay></lottie-player>
+                        </div>
+                    </div>
+                    
+                    <div id="compare-placeholder" style="text-align: center; padding: 40px; color: var(--text-sub);">
+                        <p>Vui lòng hoàn thành Bước 1 (CV) và Bước 2 (JD) để nhận đánh giá.</p>
+                        <button class="btn btn-outline" style="margin-top: 20px;" onclick="runComparison()">Chạy Phân Tích Chuyên Sâu</button>
+                    </div>
+
+                    <div id="compare-result" style="display: none;">
+                        
+                        <!-- Score Card -->
+                        <div class="review-card" style="margin-bottom: 25px; text-align: center; border-left: 5px solid var(--primary);">
+                            <h4 style="color: var(--text-sub);">Độ Khớp Hồ Sơ (Match Score)</h4>
+                            <div id="match-score" class="expert-score">0%</div>
+                            <div id="expert-verdict" class="expert-verdict">Đang đánh giá...</div>
+                        </div>
+
+                        <div class="expert-review-container">
+                            <!-- Strengths -->
+                            <div class="review-card" style="border-left: 5px solid var(--success);">
+                                <div class="review-header" style="color: var(--success);">
+                                    <i class="fas fa-check-circle"></i> Điểm Mạnh Của Bạn
+                                </div>
+                                <ul id="hr-strengths" class="review-list">
+                                    <!-- Dynamic content -->
+                                </ul>
+                            </div>
+
+                            <!-- Weaknesses -->
+                            <div class="review-card" style="border-left: 5px solid var(--danger);">
+                                <div class="review-header" style="color: var(--danger);">
+                                    <i class="fas fa-exclamation-triangle"></i> Điểm Cần Cải Thiện
+                                </div>
+                                <ul id="hr-weaknesses" class="review-list">
+                                    <!-- Dynamic content -->
+                                </ul>
+                            </div>
+
+                            <!-- Expert Advice -->
+                            <div class="review-card" style="border-left: 5px solid var(--accent); background: #fffbeb;">
+                                <div class="review-header" style="color: #b45309;">
+                                    <i class="fas fa-user-tie"></i> Lời Khuyên Từ Headhunter
+                                </div>
+                                <p id="hr-advice" style="color: #92400e; font-style: italic;">
+                                    <!-- Dynamic content -->
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 4: Interview -->
+                <div id="tab-4" class="tab-content">
+                    <div class="step-header">
+                        <div>
+                            <h2 style="color: var(--primary);">Phòng Luyện Phỏng Vấn</h2>
+                            <p style="color: var(--text-sub);">Hơn 30 ngành nghề với bộ câu hỏi sát thực tế nhất.</p>
+                        </div>
+                        <div class="step-lottie">
+                            <lottie-player src="https://assets2.lottiefiles.com/packages/lf20_ssIwdW.json" background="transparent" speed="1" loop autoplay></lottie-player>
+                        </div>
+                    </div>
+
+                    <div class="form-group dropdown" id="industry-dropdown">
+                        <label>Chọn Ngành Nghề</label>
+                        <div class="dropdown-trigger" onclick="toggleDropdown()">
+                            <span id="selected-industry">-- Chọn ngành --</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="dropdown-menu">
+                            <div class="dropdown-search">
+                                <input type="text" id="industry-search" placeholder="Tìm kiếm ngành..." oninput="filterIndustries()">
+                            </div>
+                            <div id="industry-list">
+                                <!-- Generated by JS -->
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Vị Trí Ứng Tuyển</label>
+                        <input type="text" id="target-role" placeholder="VD: Senior Marketing Executive">
+                    </div>
+
+                    <button class="btn btn-primary" onclick="generateQuestions()">
+                        <i class="fas fa-robot"></i> Tạo Câu Hỏi Phỏng Vấn
+                    </button>
+
+                    <div id="interview-questions" style="margin-top: 30px;"></div>
+
+                    <div id="submit-interview" style="text-align: center; margin-top: 30px; display: none;">
+                        <button class="btn btn-primary" style="background: var(--success); padding: 15px 40px;" onclick="calculateScore()">
+                            Hoàn Thành & Đánh Giá <i class="fas fa-check"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Step 5: Report -->
+                <div id="tab-5" class="tab-content">
+                    <div style="text-align: center;">
+                        <lottie-player id="success-lottie" src="https://assets10.lottiefiles.com/packages/lf20_41w4l20z.json" background="transparent" speed="1" style="width: 250px; height: 250px; margin: 0 auto; display:none;" loop autoplay></lottie-player>
+                        <h2 style="margin-bottom: 10px;">Kết Quả Đánh Giá Năng Lực</h2>
+                        <div id="final-score" style="font-size: 5rem; font-weight: 800; background: var(--gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">0.0</div>
+                        <p style="color: var(--text-sub);">Điểm Phỏng Vấn (Thang 10)</p>
+                    </div>
+                    
+                    <div id="feedback-text" style="background: var(--input-bg); padding: 25px; border-radius: 16px; margin: 30px 0; text-align: center; font-style: italic;">
+                        Chưa có dữ liệu đánh giá.
+                    </div>
+
+                    <div style="display: flex; justify-content: center; gap: 20px;">
+                        <button class="btn btn-primary" onclick="downloadFullReport()"><i class="fas fa-download"></i> Tải Báo Cáo Chi Tiết</button>
+                        <button class="btn btn-outline" onclick="shareResult()"><i class="fas fa-share-alt"></i> Chia Sẻ</button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer id="footer">
+            <div>
+                <div class="brand" style="font-size: 1.5rem; margin-bottom: 15px;">CV Pro Master</div>
+                <p style="color: var(--text-sub); line-height: 1.6;">
+                    Chúng tôi đồng hành cùng bạn trên con đường chinh phục sự nghiệp mơ ước với công nghệ AI tiên tiến nhất.
+                </p>
+                <div class="social-links" style="margin-top: 20px;">
+                    <i class="fab fa-facebook"></i>
+                    <i class="fab fa-linkedin"></i>
+                    <i class="fab fa-youtube"></i>
+                    <i class="fab fa-tiktok"></i>
+                </div>
+            </div>
+            <div>
+                <h4 style="margin-bottom: 20px;">Liên Hệ Hỗ Trợ</h4>
+                <div class="form-group">
+                    <input id="contact-email" type="text" placeholder="Email của bạn">
+                </div>
+                <div class="form-group">
+                    <textarea id="contact-msg" rows="2" placeholder="Nội dung cần hỗ trợ..."></textarea>
+                </div>
+                <button class="btn btn-outline" style="width: 100%;" onclick="sendMessage()">Gửi Tin Nhắn</button>
+            </div>
+            <div style="text-align: center;">
+                <lottie-player src="https://assets1.lottiefiles.com/packages/lf20_jbrw3hcz.json" background="transparent" speed="1" style="width: 150px; height: 150px; margin: 0 auto;" loop autoplay></lottie-player>
+                <p style="font-size: 0.8rem; color: var(--text-sub);">© 2025 CV Pro Master. All rights reserved.</p>
+                <button class="btn btn-upload" style="margin-top: 10px; font-size: 0.8rem; background: var(--danger);" onclick="resetApp()"><i class="fas fa-trash"></i> Reset Data</button>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        /* --- CONFIGURATION & DATA --- */
+        // Knowledge Base for HR Analysis
+        const industryKnowledge = {
+            "IT": {
+                keywords: ["java", "python", "javascript", "react", "node", "sql", "aws", "docker", "agile", "scrum", "git", "ci/cd", "api"],
+                metrics: ["uptime", "latency", "users", "optimization", "bugs"],
+                advice: "Với ngành IT, hãy chắc chắn bạn có link GitHub/Portfolio trong CV. Nhấn mạnh vào Tech Stack và quy mô dự án."
+            },
+            "MKT": {
+                keywords: ["seo", "content", "social media", "google ads", "facebook ads", "roi", "kpi", "analytics", "campaign", "brand"],
+                metrics: ["traffic", "conversion", "leads", "engagement", "revenue", "roi"],
+                advice: "Marketing cần con số. Hãy chứng minh hiệu quả chiến dịch bằng % tăng trưởng hoặc doanh thu cụ thể."
+            },
+            "SALES": {
+                keywords: ["b2b", "b2c", "crm", "salesforce", "negotiation", "prospecting", "closing", "revenue", "quota", "pipeline"],
+                metrics: ["revenue", "quota", "deal size", "growth", "retention"],
+                advice: "Headhunter Sales quan tâm nhất là: Bạn mang về bao nhiêu tiền? Đạt bao nhiêu % chỉ tiêu?"
+            },
+            "FIN": {
+                keywords: ["financial analysis", "excel", "forecasting", "budgeting", "audit", "tax", "reporting", "compliance"],
+                metrics: ["accuracy", "savings", "budget", "variance"],
+                advice: "Sự chính xác và tuân thủ là then chốt. Hãy nêu bật các chứng chỉ (CFA, CPA, ACCA) nếu có."
+            },
+            "DEFAULT": {
+                keywords: ["communication", "teamwork", "leadership", "management", "planning", "problem solving", "english", "microsoft office"],
+                metrics: ["percent", "%", "increase", "decrease", "saved", "revenue"],
+                advice: "Hãy cố gắng định lượng thành tích của bạn bằng số liệu cụ thể thay vì chỉ mô tả công việc chung chung."
+            }
+        };
+
+        const industryDB = {
+            "IT": "Công nghệ thông tin (IT)", "MKT": "Marketing", "SALES": "Bán hàng (Sales)",
+            "FIN": "Tài chính - Ngân hàng", "ACC": "Kế toán - Kiểm toán", "HR": "Nhân sự (HR)",
+            "EDU": "Giáo dục", "MED": "Y tế - Dược", "TOUR": "Du lịch - Khách sạn",
+            "DES": "Thiết kế Đồ họa/UIUX", "CONS": "Xây dựng - Kiến trúc", "LOG": "Logistics - XNK",
+            "LEG": "Pháp lý - Luật", "MAN": "Sản xuất", "RE": "Bất động sản",
+            "CS": "Chăm sóc khách hàng", "BANK": "Ngân hàng", "AUTO": "Công nghệ ô tô",
+            "FASHION": "Thời trang", "FOOD": "Công nghệ thực phẩm", "AGRI": "Nông nghiệp",
+            "ECOM": "Thương mại điện tử", "DATA": "Khoa học dữ liệu", "AI": "Trí tuệ nhân tạo",
+            "SEC": "An ninh mạng", "EVENT": "Tổ chức sự kiện", "INS": "Bảo hiểm",
+            "TRANS": "Biên phiên dịch", "FIT": "Thể thao - Gym", "ADMIN": "Hành chính văn phòng"
+        };
+
+        const questionBank = {
+            "IT": [
+                {q: "Mô tả một vấn đề kỹ thuật khó nhất bạn từng gặp và cách giải quyết?", h: "STAR: Tình huống -> Nguyên nhân -> Công cụ Debug -> Giải pháp -> Kết quả."},
+                {q: "Làm sao để bạn đảm bảo chất lượng code (Code Quality)?", h: "Unit Test, Code Review, Linting, CI/CD, Design Patterns."}
+            ],
+            "MKT": [
+                {q: "Hãy kể về chiến dịch Marketing thành công nhất của bạn?", h: "Mục tiêu (KPIs) -> Ngân sách -> Kênh triển khai -> ROI đạt được."},
+                {q: "Bạn sử dụng công cụ nào để đo lường hiệu quả?", h: "GA4, SEMrush, HubSpot, Facebook Insights."}
+            ],
+            "SALES": [
+                {q: "Hãy bán cho tôi cây bút này.", h: "Tập trung vào Nhu cầu khách hàng (Pain Point) thay vì liệt kê tính năng."},
+                {q: "Bạn xử lý sự từ chối của khách hàng thế nào?", h: "Lắng nghe -> Đồng cảm -> Làm rõ vấn đề -> Đề xuất giải pháp."}
+            ],
+            "DEFAULT": [
+                {q: "Hãy giới thiệu ngắn gọn về bản thân bạn.", h: "Quá khứ (Học vấn) -> Hiện tại (Kinh nghiệm nổi bật) -> Tương lai (Mục tiêu nghề nghiệp)."},
+                {q: "Điểm mạnh và điểm yếu lớn nhất của bạn là gì?", h: "Điểm mạnh liên quan JD. Điểm yếu đi kèm giải pháp khắc phục."},
+                {q: "Tại sao bạn muốn làm việc tại công ty chúng tôi?", h: "Nghiên cứu văn hóa, sản phẩm công ty. Kết nối giá trị bản thân với công ty."},
+                {q: "Bạn giải quyết xung đột trong nhóm như thế nào?", h: "Giao tiếp cởi mở, lắng nghe các bên, tập trung vào mục tiêu chung."}
+            ]
+        };
+
+        const tips = [
+            "Dùng động từ mạnh (Led, Managed, Created) để mở đầu các gạch đầu dòng trong CV.",
+            "Số liệu cụ thể (tăng 20% doanh thu) luôn thuyết phục hơn lời nói suông.",
+            "Tìm hiểu kỹ về văn hóa công ty trước khi đi phỏng vấn.",
+            "Luôn chuẩn bị câu hỏi ngược lại cho nhà tuyển dụng.",
+            "Đừng chỉ liệt kê công việc, hãy liệt kê thành tựu."
+        ];
+
+        /* --- STATE & INIT --- */
+        let currentStep = 0;
+        let selectedIndustryId = null;
+
+        document.addEventListener('DOMContentLoaded', () => {
+            initApp();
+            // Dropdown click outside close
+            document.addEventListener('click', (e) => {
+                const dropdown = document.querySelector('.dropdown');
+                if (!dropdown.contains(e.target)) dropdown.classList.remove('open');
+            });
+        });
+
+        function initApp() {
+            // Populate Industry List
+            const list = document.getElementById('industry-list');
+            Object.entries(industryDB).forEach(([code, name]) => {
+                const div = document.createElement('div');
+                div.className = 'dropdown-item';
+                div.innerText = name;
+                div.onclick = () => selectIndustry(code, name);
+                list.appendChild(div);
+            });
+            
+            loadData();
+        }
+
+        /* --- UI ACTIONS --- */
+        function startApp() {
+            document.getElementById('hero').style.display = 'none';
+            document.getElementById('footer').style.marginTop = '40px';
+            document.getElementById('app-container').style.display = 'block';
+            switchTab(1);
+        }
+
+        function switchTab(step) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+            
+            document.querySelector(`.tab-content:nth-child(${step + 1})`).classList.add('active'); // +1 because index 0 is nav
+            document.querySelectorAll('.tab-btn')[step - 1].classList.add('active');
+            
+            updateProgress(step);
+            
+            // Show toast tip
+            if (step > 1) {
+                const tip = tips[Math.floor(Math.random() * tips.length)];
+                showToast(tip);
+            }
+            
+            if (step === 3) runComparison();
+        }
+
+        function updateProgress(step) {
+            const percent = (step / 5) * 100;
+            const circle = document.getElementById('progress-circle');
+            const radius = circle.r.baseVal.value;
+            const circumference = radius * 2 * Math.PI;
+            const offset = circumference - (percent / 100) * circumference;
+            circle.style.strokeDashoffset = offset;
+            document.getElementById('progress-text').innerText = `${Math.round(percent)}%`;
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('hr-toast');
+            document.getElementById('toast-msg').innerText = msg;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 5000);
+        }
+
+        function toggleTheme() {
+            document.body.classList.toggle('dark-mode');
+            const icon = document.getElementById('theme-icon');
+            icon.className = document.body.classList.contains('dark-mode') ? 'fas fa-sun theme-toggle' : 'fas fa-moon theme-toggle';
+        }
+
+        function toggleDropdown() {
+            document.querySelector('.dropdown').classList.toggle('open');
+        }
+
+        function filterIndustries() {
+            const term = document.getElementById('industry-search').value.toLowerCase();
+            const items = document.querySelectorAll('.dropdown-item');
+            items.forEach(item => {
+                const text = item.innerText.toLowerCase();
+                item.style.display = text.includes(term) ? 'block' : 'none';
+            });
+        }
+
+        function selectIndustry(code, name) {
+            selectedIndustryId = code;
+            document.getElementById('selected-industry').innerText = name;
+            toggleDropdown();
+        }
+
+        function showLoading(show) {
+            document.getElementById('loading-overlay').style.display = show ? 'flex' : 'none';
+        }
+
+        function sendMessage() {
+            const email = document.getElementById('contact-email').value;
+            const msg = document.getElementById('contact-msg').value;
+
+            if (!email || !msg) {
+                alert("Vui lòng nhập đầy đủ thông tin!");
+                return;
+            }
+
+            alert("Đã gửi tin nhắn thành công!");
+            
+            // Clear inputs
+            document.getElementById('contact-email').value = "";
+            document.getElementById('contact-msg').value = "";
+        }
+
+        /* --- PDF LOGIC (PDF.JS) --- */
+        async function extractTextFromPDF(file) {
+            try {
+                const arrayBuffer = await file.arrayBuffer();
+                const pdf = await pdfjsLib.getDocument(arrayBuffer).promise;
+                let fullText = "";
+                
+                for (let i = 1; i <= pdf.numPages; i++) {
+                    const page = await pdf.getPage(i);
+                    const textContent = await page.getTextContent();
+                    const pageText = textContent.items.map(item => item.str).join(" ");
+                    fullText += pageText + "\n";
+                }
+                return fullText;
+            } catch (error) {
+                console.error("PDF Parsing Error:", error);
+                throw error;
+            }
+        }
+
+        async function handleCVUpload(input) {
+            if (input.files.length === 0) return;
+            showLoading(true);
+            
+            try {
+                const text = await extractTextFromPDF(input.files[0]);
+                
+                // --- Advanced Parsing Logic ---
+                const emailMatch = text.match(/([a-zA-Z0-9._-]+@[a-zA-Z0-9._-]+\.[a-zA-Z0-9._-]+)/);
+                const phoneMatch = text.match(/(03|05|07|08|09|01[2|6|8|9]|84)(\d{8,9})\b/); 
+                if(emailMatch) document.getElementById('cv-email').value = emailMatch[0];
+                if(phoneMatch) document.getElementById('cv-phone').value = phoneMatch[0];
+                
+                // Name (First line heuristic)
+                const lines = text.split('\n').map(l => l.trim()).filter(l => l.length > 0);
+                if (lines.length > 0 && lines[0].split(' ').length < 6) {
+                    document.getElementById('cv-name').value = lines[0]; 
+                }
+
+                // Skills
+                const skillKeywords = ["kỹ năng", "skills", "technical skills", "chuyên môn"];
+                let skillText = "";
+                const lowerText = text.toLowerCase();
+                for (const kw of skillKeywords) {
+                    const idx = lowerText.indexOf(kw);
+                    if (idx !== -1) {
+                        skillText = text.substring(idx + kw.length, idx + 300).replace(/[:\n]/g, " ").trim();
+                        break;
+                    }
+                }
+                if (skillText) document.getElementById('cv-skills').value = skillText.substring(0, 150) + "...";
+
+                // Exp
+                document.getElementById('cv-exp').value = text;
+                
+                showToast("Đã trích xuất thông tin CV thành công!");
+                saveData();
+            } catch (e) {
+                console.error(e);
+                alert("Không thể đọc file PDF.");
+            } finally {
+                showLoading(false);
+            }
+        }
+
+        async function handleJDUpload(input) {
+            if (input.files.length === 0) return;
+            showLoading(true);
+            try {
+                const text = await extractTextFromPDF(input.files[0]);
+                document.getElementById('jd-text').value = text;
+                analyzeJD(); // Tự động kích hoạt phân tích
+                showToast("Đã tải và phân tích nội dung JD!");
+            } catch (e) {
+                alert("Lỗi đọc file PDF.");
+            } finally {
+                showLoading(false);
+            }
+        }
+
+        /* --- CORE LOGIC --- */
+        function analyzeJD() {
+            const text = document.getElementById('jd-text').value.toLowerCase();
+            // Simplified keywords for visual analysis step
+            const keywords = ["javascript", "python", "marketing", "sales", "design", "teamwork", "english", "sql", "excel", "communication", "leadership"];
+            const found = keywords.filter(k => text.includes(k));
+            
+            const area = document.getElementById('jd-keywords-area');
+            const container = document.getElementById('jd-tags');
+            container.innerHTML = "";
+            
+            if (found.length > 0) {
+                found.forEach(k => {
+                    container.innerHTML += `<span style="background: rgba(0,124,240,0.1); color: var(--primary); padding: 5px 12px; border-radius: 20px; font-weight: 500;">#${k.toUpperCase()}</span>`;
+                });
+            } else {
+                container.innerHTML = "<i>Không tìm thấy từ khóa phổ biến trong cơ sở dữ liệu.</i>";
+            }
+            area.style.display = 'block';
+            saveData();
+        }
+
+        // --- NEW: PROFESSIONAL HR COMPARISON LOGIC ---
+        function runComparison() {
+            const cvSkills = document.getElementById('cv-skills').value.toLowerCase();
+            const cvExp = document.getElementById('cv-exp').value.toLowerCase();
+            const jd = document.getElementById('jd-text').value.toLowerCase();
+            const fullCV = cvSkills + " " + cvExp;
+            
+            if(!jd || jd.length < 20) {
+                document.getElementById('compare-placeholder').innerHTML = "<p style='color:var(--danger)'>Vui lòng nhập nội dung JD đầy đủ ở Bước 2.</p>";
+                return;
+            }
+
+            document.getElementById('compare-placeholder').style.display = 'none';
+            document.getElementById('compare-result').style.display = 'block';
+
+            // 1. Detect Industry
+            let industry = "DEFAULT";
+            if (jd.includes("marketing") || jd.includes("social media") || jd.includes("seo")) industry = "MKT";
+            else if (jd.includes("sales") || jd.includes("b2b") || jd.includes("revenue")) industry = "SALES";
+            else if (jd.includes("developer") || jd.includes("code") || jd.includes("java") || jd.includes("python")) industry = "IT";
+            else if (jd.includes("finance") || jd.includes("accounting") || jd.includes("tax")) industry = "FIN";
+
+            const data = industryKnowledge[industry] || industryKnowledge["DEFAULT"];
+
+            // 2. Analyze Keywords
+            const matchedKeywords = data.keywords.filter(k => fullCV.includes(k));
+            const missingKeywords = data.keywords.filter(k => !fullCV.includes(k) && jd.includes(k)); // Only miss if JD has it
+            
+            // 3. Analyze Metrics (Quantifiable results)
+            const hasMetrics = fullCV.match(/\d+%|\d+ năm|\d+ triệu|\d+ users/g);
+
+            // 4. Calculate Score
+            let score = 50; // Base score
+            if (matchedKeywords.length > 0) score += (matchedKeywords.length / data.keywords.length) * 30;
+            if (hasMetrics) score += 10;
+            if (fullCV.length > 500) score += 10;
+            score = Math.min(Math.round(score), 100);
+
+            // 5. Update UI
+            animateValue("match-score", 0, score, 2000);
+            
+            let verdict = "";
+            if (score >= 80) verdict = "Hồ sơ Xuất Sắc - Sẵn sàng ứng tuyển!";
+            else if (score >= 60) verdict = "Hồ sơ Khá - Cần tối ưu thêm một chút.";
+            else verdict = "Hồ sơ Cần Cải Thiện Nhiều - Rủi ro bị loại cao.";
+            document.getElementById('expert-verdict').innerText = verdict;
+            document.getElementById('expert-verdict').style.color = score >= 60 ? 'var(--success)' : 'var(--danger)';
+
+            // 6. Generate Feedback Lists
+            const sList = document.getElementById('hr-strengths');
+            const wList = document.getElementById('hr-weaknesses');
+            sList.innerHTML = "";
+            wList.innerHTML = "";
+
+            // Strengths
+            if (matchedKeywords.length > 0) {
+                sList.innerHTML += `<li>Bạn sở hữu các kỹ năng chuyên môn quan trọng: <span class="review-highlight">${matchedKeywords.slice(0,4).join(", ").toUpperCase()}</span>.</li>`;
+            }
+            if (hasMetrics) {
+                sList.innerHTML += `<li>Tuyệt vời! Bạn đã sử dụng <span class="review-highlight">số liệu định lượng</span> để chứng minh kết quả công việc.</li>`;
+            }
+            if (fullCV.length > 500) {
+                sList.innerHTML += `<li>Độ dài phần kinh nghiệm phù hợp để mô tả chi tiết các dự án.</li>`;
+            }
+
+            // Weaknesses
+            if (missingKeywords.length > 0) {
+                wList.innerHTML += `<li>CV của bạn đang thiếu các từ khóa mà JD này yêu cầu: <span class="review-highlight" style="color:var(--danger)">${missingKeywords.slice(0,4).join(", ").toUpperCase()}</span>. Hệ thống ATS có thể sẽ loại bạn vì điều này.</li>`;
+            } else {
+                wList.innerHTML += `<li>Bạn đã bao phủ khá tốt các từ khóa cơ bản. Tuy nhiên hãy xem xét lại cách diễn đạt.</li>`;
+            }
+            if (!hasMetrics) {
+                wList.innerHTML += `<li>Thiếu tính định lượng. Nhà tuyển dụng ${industry} muốn thấy con số cụ thể (Doanh số, Users, Traffic...).</li>`;
+            }
+
+            // 7. Expert Advice
+            document.getElementById('hr-advice').innerText = data.advice;
+        }
+
+        function generateQuestions() {
+            if (!selectedIndustryId) {
+                alert("Vui lòng chọn ngành nghề!");
+                return;
+            }
+            
+            const list = [...(questionBank[selectedIndustryId] || []), ...questionBank['DEFAULT']].slice(0, 8);
+            const container = document.getElementById('interview-questions');
+            container.innerHTML = "";
+            
+            list.forEach((item, idx) => {
+                const div = document.createElement('div');
+                div.className = 'interview-card';
+                div.innerHTML = `
+                    <h4 style="margin-bottom: 10px; color: var(--primary);">Câu ${idx + 1}: ${item.q}</h4>
+                    <textarea class="ans-input" rows="3" placeholder="Viết câu trả lời của bạn..."></textarea>
+                    <button class="btn btn-outline" style="margin-top: 10px; font-size: 0.8rem; padding: 6px 12px;" onclick="this.nextElementSibling.style.display='block'">
+                        <i class="fas fa-lightbulb"></i> Xem Gợi Ý STAR
+                    </button>
+                    <div class="star-hint"><b>Gợi Ý:</b> ${item.h}</div>
+                `;
+                container.appendChild(div);
+            });
+            document.getElementById('submit-interview').style.display = 'block';
+        }
+
+        function calculateScore() {
+            const inputs = document.querySelectorAll('.ans-input');
+            let filled = 0;
+            inputs.forEach(input => { if(input.value.length > 10) filled++; });
+            
+            const score = (filled / inputs.length * 10).toFixed(1);
+            
+            switchTab(5);
+            
+            // Confetti
+            const end = Date.now() + 2000;
+            (function frame() {
+                confetti({
+                    particleCount: 5, angle: 60, spread: 55, origin: { x: 0 }, colors: ['#007CF0', '#00DFD8']
+                });
+                confetti({
+                    particleCount: 5, angle: 120, spread: 55, origin: { x: 1 }, colors: ['#FFD700', '#FFFFFF']
+                });
+                if (Date.now() < end) requestAnimationFrame(frame);
+            }());
+
+            document.getElementById('success-lottie').style.display = 'block';
+            animateValue("final-score", 0, score, 2000);
+            
+            let feedback = score > 8 ? "Tuyệt vời! Bạn đã có sự chuẩn bị rất kỹ lưỡng." : "Hãy luyện tập thêm phương pháp STAR để câu trả lời thuyết phục hơn.";
+            document.getElementById('feedback-text').innerText = feedback;
+            saveData();
+        }
+
+        function animateValue(id, start, end, duration) {
+            const obj = document.getElementById(id);
+            let startTimestamp = null;
+            const step = (timestamp) => {
+                if (!startTimestamp) startTimestamp = timestamp;
+                const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+                obj.innerHTML = (progress * (end - start) + start).toFixed(1) + (id === 'match-score' ? '%' : '');
+                if (progress < 1) window.requestAnimationFrame(step);
+            };
+            window.requestAnimationFrame(step);
+        }
+
+        async function downloadFullReport() {
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF();
+            
+            doc.setFontSize(22);
+            doc.setTextColor(0, 124, 240);
+            doc.text("BAO CAO DANH GIA - CV PRO MASTER", 20, 20);
+            
+            doc.setFontSize(12);
+            doc.setTextColor(0);
+            doc.text(`Ung vien: ${document.getElementById('cv-name').value || "N/A"}`, 20, 40);
+            doc.text(`Diem Phong Van: ${document.getElementById('final-score').innerText}/10`, 20, 50);
+            doc.text(`Nganh: ${document.getElementById('selected-industry').innerText}`, 20, 60);
+            
+            doc.text("Loi khuyen: " + document.getElementById('feedback-text').innerText, 20, 80, {maxWidth: 170});
+            
+            doc.save("Report_CV_Pro_Master.pdf");
+        }
+
+        function shareResult() {
+            navigator.clipboard.writeText(window.location.href);
+            alert("Đã copy link ứng dụng!");
+        }
+
+        function generateCVPreview() {
+            // Simple preview logic using jsPDF
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF();
+            const name = document.getElementById('cv-name').value || "Your Name";
+            const exp = document.getElementById('cv-exp').value;
+            
+            doc.setFontSize(24); doc.text(name, 20, 20);
+            doc.setFontSize(12); doc.text(document.getElementById('cv-email').value, 20, 30);
+            doc.text("Experience:", 20, 50);
+            doc.setFontSize(10);
+            
+            // split text to fit
+            const splitExp = doc.splitTextToSize(exp, 170);
+            doc.text(splitExp, 20, 60);
+            
+            doc.save("CV_Preview.pdf");
+        }
+
+        /* --- STORAGE --- */
+        function saveData() {
+            const data = {
+                name: document.getElementById('cv-name').value,
+                email: document.getElementById('cv-email').value,
+                phone: document.getElementById('cv-phone').value,
+                skills: document.getElementById('cv-skills').value,
+                exp: document.getElementById('cv-exp').value,
+                jd: document.getElementById('jd-text').value
+            };
+            localStorage.setItem('cvpro_2025_data', JSON.stringify(data));
+        }
+
+        function loadData() {
+            const data = JSON.parse(localStorage.getItem('cvpro_2025_data'));
+            if(data) {
+                document.getElementById('cv-name').value = data.name || "";
+                document.getElementById('cv-email').value = data.email || "";
+                document.getElementById('cv-phone').value = data.phone || "";
+                document.getElementById('cv-skills').value = data.skills || "";
+                document.getElementById('cv-exp').value = data.exp || "";
+                document.getElementById('jd-text').value = data.jd || "";
+            }
+        }
+
+        function resetApp() {
+            if(confirm("Bạn có chắc chắn muốn xóa toàn bộ dữ liệu?")) {
+                localStorage.removeItem('cvpro_2025_data');
+                location.reload();
+            }
+        }
+
+    </script>
+</body>
+</html>
